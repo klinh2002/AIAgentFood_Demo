@@ -1,41 +1,20 @@
 export function parseAIResponse(text) {
-    const lines = text.split("\n");
+    if (!text || typeof text !== "string") return null;
 
-    let mealPlan = [];
-    let shoppingList = [];
+    try {
+        const cleaned = text
+            .replace(/```json/g, "")
+            .replace(/```/g, "")
+            .trim();
 
-    let current = "";
-
-    lines.forEach(line => {
-        const l = line.toLowerCase();
-
-        // detect section
-        if (l.includes("thực đơn")) {
-            current = "meal";
-            return;
-        }
-        if (l.includes("mua") || l.includes("shopping")) {
-            current = "shopping";
-            return;
+        // ❗不是 JSON 直接返回 null（关键）
+        if (!cleaned.startsWith("{") && !cleaned.startsWith("[")) {
+            return null;
         }
 
-        // meal
-        if (current === "meal" && line.includes(":")) {
-            const [time, food] = line.split(":");
-            mealPlan.push({
-                time: time.trim(),
-                food: food.trim()
-            });
-        }
-
-        // shopping
-        if (current === "shopping" && line.startsWith("-")) {
-            shoppingList.push(line.replace("-", "").trim());
-        }
-    });
-
-    return {
-        mealPlan,
-        shoppingList
-    };
+        return JSON.parse(cleaned);
+    } catch (e) {
+        console.warn("JSON parse failed:", e.message);
+        return null;
+    }
 }

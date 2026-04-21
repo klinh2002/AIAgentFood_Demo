@@ -1,3 +1,80 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+/* 简单光标动画 */
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.animate-pulse {
+    animation: blink 1s infinite;
+}
+
+/* 美化滚动条 */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Markdown 样式 */
+.prose {
+    max-width: none;
+    line-height: 1.6;
+}
+
+.prose h1, .prose h2, .prose h3 {
+    font-weight: 600;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.prose h3 {
+    font-size: 1rem;
+    color: #1e40af;
+}
+
+.prose p {
+    margin: 0.5rem 0;
+}
+
+.prose ul, .prose ol {
+    margin: 0.5rem 0;
+    padding-left: 1.5rem;
+}
+
+.prose li {
+    margin: 0.25rem 0;
+}
+
+.prose strong {
+    font-weight: 600;
+    color: #1e3a8a;
+}
+
+.prose blockquote {
+    border-left: 3px solid #3b82f6;
+    margin: 0.5rem 0;
+    padding-left: 1rem;
+    color: #4b5563;
+    font-style: italic;
+}
+
+.prose code {
+    background-color: #e5e7eb;
+    padding: 0.125rem 0.25rem;
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+}

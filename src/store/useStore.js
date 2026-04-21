@@ -2,53 +2,49 @@ import { create } from "zustand";
 import { v4 as uuidv4 } from "uuid";
 
 export const useStore = create((set, get) => ({
-    messages: [],
-    result: null,
+     messages: [],
     chats: [],
     currentChatId: null,
+    userId: null,
+    result: null,
+    isLoading: false,
 
-    // ➕ thêm message
-    addMessage: (msg) =>
+    addMessage: (message) => {
+        const newMessage = {
+            id: `${Date.now()}-${Math.random()}-${performance.now()}`,  // 组合确保唯一
+            ...message
+        };
         set((state) => ({
-            messages: [...state.messages, msg]
-        })),
+            messages: [...state.messages, newMessage]
+        }));
+    },
 
-    // 📊 set result
-    setResult: (data) => set({ result: data }),
+    updateMessage: (id, updates) => {
+        set((state) => ({
+            messages: state.messages.map(m => 
+                m.id === id ? { ...m, ...updates } : m
+            )
+        }));
+    },
 
-    // 🆕 tạo chat mới
+    setResult: (result) => set({ result }),
+    setIsLoading: (loading) => set({ isLoading: loading }),
+    
     newChat: () => {
-        const { messages, result, chats, currentChatId } = get();
-
-        // 👉 nếu đang ở chat mới → lưu lại
-        if (messages.length > 0 && !currentChatId) {
-            const newChat = {
-                id: uuidv4(),
-                title: messages[0]?.text || "Chat",
-                messages,
-                result
-            };
-
-            set({
-                chats: [newChat, ...chats]
-            });
-        }
-
-        // 👉 reset màn hình
-        set({
-            messages: [],
-            result: null,
-            currentChatId: null
+        set({ 
+            messages: [], 
+            currentChatId: Date.now(),
+            result: null 
         });
     },
 
-    // 📂 load chat cũ
-    loadChat: (chat) =>
-        set({
+    loadChat: (chat) => {
+        set({ 
             messages: chat.messages,
-            result: chat.result,
-            currentChatId: chat.id
-        }),
+            currentChatId: chat.id,
+            result: chat.result || null
+        });
+    },
 
     // 🔥 update chat đang mở (giống ChatGPT)
     updateChat: () => {
